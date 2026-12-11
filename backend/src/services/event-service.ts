@@ -1,5 +1,6 @@
 import { EventCodeTakenError, EventNotFoundError, InvalidSeatCountError } from '../domain/errors';
 import { Event } from '../domain/event';
+import { buildEventFilters, EventSearchCriteria } from '../domain/event-filters';
 import { EventDetails, EventReader, EventWriter, NewEvent } from '../repositories/event-repository';
 import { Clock } from './ports/clock';
 
@@ -36,6 +37,13 @@ export class EventService {
   /** Events that have not started yet, soonest first. */
   async listUpcomingEvents(): Promise<Event[]> {
     return this.events.findStartingAfter(this.clock.now());
+  }
+
+  /** Events matching every given criterion, soonest first. Empty criteria match everything. */
+  async searchEvents(criteria: EventSearchCriteria): Promise<Event[]> {
+    const filters = buildEventFilters(criteria);
+    const allEvents = await this.events.findAll();
+    return allEvents.filter((event) => filters.every((filter) => filter.matches(event)));
   }
 
   async addSeats(id: string, seats: number): Promise<Event> {
