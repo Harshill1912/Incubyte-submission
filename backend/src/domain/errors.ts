@@ -24,3 +24,9 @@ export class InvalidCredentialsError extends DomainError {
     super('INVALID_CREDENTIALS', 'The email or password is incorrect.');
   }
 }
+
+export class EventCodeTakenError extends DomainError {
+  constructor(code: string) {
+    super('EVENT_CODE_TAKEN', `An event with the code ${code} already exists.`);
+  }
+}
