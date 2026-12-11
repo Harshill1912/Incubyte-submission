@@ -32,3 +32,15 @@ export interface EventWriter {
   /** Returns the updated event, or null when the id does not exist. */
   addSeats(id: string, seats: number): Promise<Event | null>;
 }
+
+/** Moves seats in and out of an event. These are the only operations that bookings need. */
+export interface SeatInventory {
+  /**
+   * Takes `tickets` seats from the event in one atomic step: the seats are only decreased
+   * if enough are available at that very moment. Returns the updated event, or null when
+   * there were not enough seats (or no such event) - in that case nothing changes.
+   */
+  reserveSeats(eventId: string, tickets: number): Promise<Event | null>;
+  /** Gives seats back to the event (used when a booking is cancelled). */
+  releaseSeats(eventId: string, tickets: number): Promise<void>;
+}

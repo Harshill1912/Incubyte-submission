@@ -42,3 +42,9 @@ export class InvalidSeatCountError extends DomainError {
     super('INVALID_SEAT_COUNT', 'Seats to add must be a whole number of at least 1.');
   }
 }
+
+export class InsufficientSeatsError extends DomainError {
+  constructor(requested: number, available: number) {
+    super('INSUFFICIENT_SEATS', `Cannot book ${requested} ticket(s): only ${available} seat(s) available.`);
+  }
+}
