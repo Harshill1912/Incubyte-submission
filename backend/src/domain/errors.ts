@@ -30,3 +30,9 @@ export class EventCodeTakenError extends DomainError {
     super('EVENT_CODE_TAKEN', `An event with the code ${code} already exists.`);
   }
 }
+
+export class EventNotFoundError extends DomainError {
+  constructor() {
+    super('EVENT_NOT_FOUND', 'Event not found.');
+  }
+}

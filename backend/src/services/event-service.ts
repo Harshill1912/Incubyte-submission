@@ -1,6 +1,6 @@
-import { EventCodeTakenError } from '../domain/errors';
+import { EventCodeTakenError, EventNotFoundError } from '../domain/errors';
 import { Event } from '../domain/event';
-import { EventReader, EventWriter, NewEvent } from '../repositories/event-repository';
+import { EventDetails, EventReader, EventWriter, NewEvent } from '../repositories/event-repository';
 import { Clock } from './ports/clock';
 
 export class EventService {
@@ -15,5 +15,19 @@ export class EventService {
       throw new EventCodeTakenError(code);
     }
     return this.events.create({ ...input, code });
+  }
+
+  async updateEvent(id: string, details: EventDetails): Promise<Event> {
+    const code = details.code.trim().toUpperCase();
+    const eventWithCode = await this.events.findByCode(code);
+    if (eventWithCode && eventWithCode.id !== id) {
+      throw new EventCodeTakenError(code);
+    }
+
+    const updated = await this.events.update(id, { ...details, code });
+    if (!updated) {
+      throw new EventNotFoundError();
+    }
+    return updated;
   }
 }
