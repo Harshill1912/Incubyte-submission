@@ -10,19 +10,14 @@ export class EventService {
   ) {}
 
   async createEvent(input: NewEvent): Promise<Event> {
-    const code = input.code.trim().toUpperCase();
-    if (await this.events.findByCode(code)) {
-      throw new EventCodeTakenError(code);
-    }
+    const code = normaliseCode(input.code);
+    await this.ensureCodeIsFree(code);
     return this.events.create({ ...input, code });
   }
 
   async updateEvent(id: string, details: EventDetails): Promise<Event> {
-    const code = details.code.trim().toUpperCase();
-    const eventWithCode = await this.events.findByCode(code);
-    if (eventWithCode && eventWithCode.id !== id) {
-      throw new EventCodeTakenError(code);
-    }
+    const code = normaliseCode(details.code);
+    await this.ensureCodeIsFree(code, id);
 
     const updated = await this.events.update(id, { ...details, code });
     if (!updated) {
@@ -30,4 +25,17 @@ export class EventService {
     }
     return updated;
   }
+
+  /** Business rule: no two events may share a code. An event may keep its own code. */
+  private async ensureCodeIsFree(code: string, ownEventId?: string): Promise<void> {
+    const eventWithCode = await this.events.findByCode(code);
+    if (eventWithCode && eventWithCode.id !== ownEventId) {
+      throw new EventCodeTakenError(code);
+    }
+  }
+}
+
+/** Event codes are compared in upper case without surrounding spaces. */
+function normaliseCode(code: string): string {
+  return code.trim().toUpperCase();
 }
