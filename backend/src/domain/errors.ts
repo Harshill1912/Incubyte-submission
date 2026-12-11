@@ -60,3 +60,21 @@ export class EventAlreadyStartedError extends DomainError {
     super('EVENT_ALREADY_STARTED', 'This event has already started.');
   }
 }
+
+export class BookingNotFoundError extends DomainError {
+  constructor() {
+    super('BOOKING_NOT_FOUND', 'Booking not found.');
+  }
+}
+
+export class NotBookingOwnerError extends DomainError {
+  constructor() {
+    super('NOT_BOOKING_OWNER', 'Only the user who made a booking can cancel it.');
+  }
+}
+
+export class BookingAlreadyCancelledError extends DomainError {
+  constructor() {
+    super('BOOKING_ALREADY_CANCELLED', 'This booking has already been cancelled.');
+  }
+}
