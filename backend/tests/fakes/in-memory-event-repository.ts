@@ -1,10 +1,12 @@
 import { randomUUID } from 'crypto';
 import { Event } from '../../src/domain/event';
-import { EventDetails, EventReader, EventWriter, NewEvent, SeatInventory } from '../../src/repositories/event-repository';
+import { DeleteEventResult, EventDetails, EventReader, EventWriter, NewEvent, SeatInventory } from '../../src/repositories/event-repository';
 
 /** Test double: keeps events in an array instead of a database. */
 export class InMemoryEventRepository implements EventReader, EventWriter, SeatInventory {
   events: Event[] = [];
+  /** Tests add an event id here to simulate "this event has bookings". */
+  readonly eventIdsWithBookings = new Set<string>();
 
   async findById(id: string): Promise<Event | null> {
     return this.copyOf(this.events.find((event) => event.id === id));
@@ -35,10 +37,11 @@ export class InMemoryEventRepository implements EventReader, EventWriter, SeatIn
     return { ...event };
   }
 
-  async delete(id: string): Promise<boolean> {
-    const before = this.events.length;
+  async delete(id: string): Promise<DeleteEventResult> {
+    if (!this.events.some((event) => event.id === id)) return 'not_found';
+    if (this.eventIdsWithBookings.has(id)) return 'has_bookings';
     this.events = this.events.filter((event) => event.id !== id);
-    return this.events.length < before;
+    return 'deleted';
   }
 
   async addSeats(id: string, seats: number): Promise<Event | null> {
