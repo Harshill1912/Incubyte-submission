@@ -1,9 +1,9 @@
 import { randomUUID } from 'crypto';
 import { Event } from '../../src/domain/event';
-import { EventDetails, EventReader, EventWriter, NewEvent } from '../../src/repositories/event-repository';
+import { EventDetails, EventReader, EventWriter, NewEvent, SeatInventory } from '../../src/repositories/event-repository';
 
 /** Test double: keeps events in an array instead of a database. */
-export class InMemoryEventRepository implements EventReader, EventWriter {
+export class InMemoryEventRepository implements EventReader, EventWriter, SeatInventory {
   events: Event[] = [];
 
   async findById(id: string): Promise<Event | null> {
@@ -46,6 +46,18 @@ export class InMemoryEventRepository implements EventReader, EventWriter {
     if (!event) return null;
     event.seatsAvailable += seats;
     return { ...event };
+  }
+
+  async reserveSeats(id: string, tickets: number): Promise<Event | null> {
+    const event = this.events.find((candidate) => candidate.id === id);
+    if (!event || event.seatsAvailable < tickets) return null;
+    event.seatsAvailable -= tickets;
+    return { ...event };
+  }
+
+  async releaseSeats(id: string, tickets: number): Promise<void> {
+    const event = this.events.find((candidate) => candidate.id === id);
+    if (event) event.seatsAvailable += tickets;
   }
 
   private copyOf(event: Event | undefined): Event | null {
