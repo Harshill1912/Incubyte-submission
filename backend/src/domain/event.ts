@@ -13,3 +13,8 @@ export interface Event {
   ticketPricePaise: number;
   seatsAvailable: number;
 }
+
+/** Business rule: an event has started once its start time is reached. */
+export function hasStarted(event: Pick<Event, 'startsAt'>, now: Date): boolean {
+  return event.startsAt.getTime() <= now.getTime();
+}

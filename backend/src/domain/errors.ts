@@ -48,3 +48,15 @@ export class InsufficientSeatsError extends DomainError {
     super('INSUFFICIENT_SEATS', `Cannot book ${requested} ticket(s): only ${available} seat(s) available.`);
   }
 }
+
+export class InvalidTicketCountError extends DomainError {
+  constructor() {
+    super('INVALID_TICKET_COUNT', 'The number of tickets must be a whole number of at least 1.');
+  }
+}
+
+export class EventAlreadyStartedError extends DomainError {
+  constructor() {
+    super('EVENT_ALREADY_STARTED', 'This event has already started.');
+  }
+}

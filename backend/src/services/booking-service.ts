@@ -1,5 +1,11 @@
-import { Booking } from '../domain/booking';
-import { EventNotFoundError, InsufficientSeatsError } from '../domain/errors';
+import { Booking, isValidTicketCount } from '../domain/booking';
+import {
+  EventAlreadyStartedError,
+  EventNotFoundError,
+  InsufficientSeatsError,
+  InvalidTicketCountError,
+} from '../domain/errors';
+import { hasStarted } from '../domain/event';
 import { BookingReader } from '../repositories/booking-repository';
 import { TransactionRunner } from '../repositories/transaction-runner';
 import { Clock } from './ports/clock';
@@ -16,12 +22,18 @@ export class BookingService {
    * transaction, so either both happen or neither does.
    */
   async bookTickets(userId: string, eventId: string, tickets: number): Promise<Booking> {
+    if (!isValidTicketCount(tickets)) {
+      throw new InvalidTicketCountError();
+    }
     const now = this.clock.now();
 
     return this.transactions.run(async ({ events, bookings }) => {
       const event = await events.findById(eventId);
       if (!event) {
         throw new EventNotFoundError();
+      }
+      if (hasStarted(event, now)) {
+        throw new EventAlreadyStartedError();
       }
 
       const reserved = await events.reserveSeats(eventId, tickets);

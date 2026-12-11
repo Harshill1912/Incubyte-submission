@@ -10,3 +10,8 @@ export interface Booking {
   bookedAt: Date;
   status: BookingStatus;
 }
+
+/** Business rule: the number of tickets must be a whole number of at least 1. */
+export function isValidTicketCount(tickets: number): boolean {
+  return Number.isInteger(tickets) && tickets >= 1;
+}
