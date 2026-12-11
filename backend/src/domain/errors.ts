@@ -36,3 +36,9 @@ export class EventNotFoundError extends DomainError {
     super('EVENT_NOT_FOUND', 'Event not found.');
   }
 }
+
+export class InvalidSeatCountError extends DomainError {
+  constructor() {
+    super('INVALID_SEAT_COUNT', 'Seats to add must be a whole number of at least 1.');
+  }
+}

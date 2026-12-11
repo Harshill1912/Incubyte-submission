@@ -1,4 +1,4 @@
-import { EventCodeTakenError, EventNotFoundError } from '../domain/errors';
+import { EventCodeTakenError, EventNotFoundError, InvalidSeatCountError } from '../domain/errors';
 import { Event } from '../domain/event';
 import { EventDetails, EventReader, EventWriter, NewEvent } from '../repositories/event-repository';
 import { Clock } from './ports/clock';
@@ -20,6 +20,30 @@ export class EventService {
     await this.ensureCodeIsFree(code, id);
 
     const updated = await this.events.update(id, { ...details, code });
+    if (!updated) {
+      throw new EventNotFoundError();
+    }
+    return updated;
+  }
+
+  async deleteEvent(id: string): Promise<void> {
+    const deleted = await this.events.delete(id);
+    if (!deleted) {
+      throw new EventNotFoundError();
+    }
+  }
+
+  /** Events that have not started yet, soonest first. */
+  async listUpcomingEvents(): Promise<Event[]> {
+    return this.events.findStartingAfter(this.clock.now());
+  }
+
+  async addSeats(id: string, seats: number): Promise<Event> {
+    if (!Number.isInteger(seats) || seats < 1) {
+      throw new InvalidSeatCountError();
+    }
+
+    const updated = await this.events.addSeats(id, seats);
     if (!updated) {
       throw new EventNotFoundError();
     }
