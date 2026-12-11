@@ -6,7 +6,7 @@ import {
   InvalidTicketCountError,
 } from '../domain/errors';
 import { hasStarted } from '../domain/event';
-import { BookingReader } from '../repositories/booking-repository';
+import { BookingReader, BookingWithEvent } from '../repositories/booking-repository';
 import { TransactionRunner } from '../repositories/transaction-runner';
 import { Clock } from './ports/clock';
 
@@ -49,5 +49,10 @@ export class BookingService {
         bookedAt: now,
       });
     });
+  }
+
+  /** The user's own bookings with their event details, newest first. */
+  async listUserBookings(userId: string): Promise<BookingWithEvent[]> {
+    return this.bookings.findByUser(userId);
   }
 }
