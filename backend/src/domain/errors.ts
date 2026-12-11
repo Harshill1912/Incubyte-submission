@@ -1,0 +1,20 @@
+/**
+ * Base class for every business-rule failure.
+ * The `code` is a stable, machine-readable name; the HTTP layer maps it to a status code.
+ * Services throw these errors and know nothing about HTTP.
+ */
+export class DomainError extends Error {
+  constructor(
+    readonly code: string,
+    message: string,
+  ) {
+    super(message);
+    this.name = new.target.name;
+  }
+}
+
+export class EmailAlreadyRegisteredError extends DomainError {
+  constructor(email: string) {
+    super('EMAIL_ALREADY_REGISTERED', `The email ${email} is already registered.`);
+  }
+}
