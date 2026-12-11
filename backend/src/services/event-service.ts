@@ -1,4 +1,9 @@
-import { EventCodeTakenError, EventNotFoundError, InvalidSeatCountError } from '../domain/errors';
+import {
+  EventCodeTakenError,
+  EventHasBookingsError,
+  EventNotFoundError,
+  InvalidSeatCountError,
+} from '../domain/errors';
 import { Event } from '../domain/event';
 import { buildEventFilters, EventSearchCriteria } from '../domain/event-filters';
 import { EventDetails, EventReader, EventWriter, NewEvent } from '../repositories/event-repository';
@@ -28,9 +33,12 @@ export class EventService {
   }
 
   async deleteEvent(id: string): Promise<void> {
-    const deleted = await this.events.delete(id);
-    if (!deleted) {
+    const result = await this.events.delete(id);
+    if (result === 'not_found') {
       throw new EventNotFoundError();
+    }
+    if (result === 'has_bookings') {
+      throw new EventHasBookingsError();
     }
   }
 

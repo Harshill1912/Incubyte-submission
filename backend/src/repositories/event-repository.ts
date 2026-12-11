@@ -14,6 +14,9 @@ export interface NewEvent extends EventDetails {
   seatsAvailable: number;
 }
 
+/** An event with bookings is never deleted, so that booking history is not lost. */
+export type DeleteEventResult = 'deleted' | 'not_found' | 'has_bookings';
+
 export interface EventReader {
   findById(id: string): Promise<Event | null>;
   findByCode(code: string): Promise<Event | null>;
@@ -27,8 +30,7 @@ export interface EventWriter {
   create(data: NewEvent): Promise<Event>;
   /** Returns the updated event, or null when the id does not exist. */
   update(id: string, details: EventDetails): Promise<Event | null>;
-  /** Returns false when the id does not exist. */
-  delete(id: string): Promise<boolean>;
+  delete(id: string): Promise<DeleteEventResult>;
   /** Returns the updated event, or null when the id does not exist. */
   addSeats(id: string, seats: number): Promise<Event | null>;
 }

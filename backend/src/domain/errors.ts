@@ -78,3 +78,9 @@ export class BookingAlreadyCancelledError extends DomainError {
     super('BOOKING_ALREADY_CANCELLED', 'This booking has already been cancelled.');
   }
 }
+
+export class EventHasBookingsError extends DomainError {
+  constructor() {
+    super('EVENT_HAS_BOOKINGS', 'This event has bookings and cannot be deleted.');
+  }
+}
