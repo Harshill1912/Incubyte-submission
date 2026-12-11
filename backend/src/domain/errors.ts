@@ -18,3 +18,9 @@ export class EmailAlreadyRegisteredError extends DomainError {
     super('EMAIL_ALREADY_REGISTERED', `The email ${email} is already registered.`);
   }
 }
+
+export class InvalidCredentialsError extends DomainError {
+  constructor() {
+    super('INVALID_CREDENTIALS', 'The email or password is incorrect.');
+  }
+}
