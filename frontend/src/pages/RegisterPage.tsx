@@ -79,7 +79,7 @@ export function RegisterPage() {
             value={password}
             onChange={(change) => setPassword(change.target.value)}
           />
-          <p id="register-password-hint" className="mt-1 text-xs text-slate-500">
+          <p id="register-password-hint" className="mt-1 text-xs text-zinc-400">
             At least {MIN_PASSWORD_LENGTH} characters.
           </p>
         </div>
@@ -87,9 +87,9 @@ export function RegisterPage() {
           {isSubmitting ? 'Creating account…' : 'Create account'}
         </button>
       </form>
-      <p className="mt-6 text-center text-sm text-slate-600">
+      <p className="mt-6 text-center text-sm text-zinc-300">
         Already have an account?{' '}
-        <Link to="/login" className="font-semibold text-indigo-600 hover:underline">
+        <Link to="/login" className="font-semibold text-violet-300 hover:underline">
           Log in
         </Link>
       </p>

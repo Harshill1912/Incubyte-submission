@@ -4,8 +4,8 @@ export function EmptyState({ icon, title, children }: { icon: string; title: str
   return (
     <div className="card flex flex-col items-center px-6 py-14 text-center">
       <p className="text-4xl" aria-hidden="true">{icon}</p>
-      <p className="mt-3 text-lg font-semibold text-slate-800">{title}</p>
-      {children && <div className="mt-1 text-sm text-slate-500">{children}</div>}
+      <p className="mt-3 text-lg font-semibold text-zinc-100">{title}</p>
+      {children && <div className="mt-1 text-sm text-zinc-400">{children}</div>}
     </div>
   );
 }

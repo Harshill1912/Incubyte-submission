@@ -39,8 +39,8 @@ export function MyBookingsPage() {
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">My bookings</h1>
-        <p className="mt-1 text-sm text-slate-500">You can cancel a booking any time before its event starts.</p>
+        <h1 className="page-title">My bookings</h1>
+        <p className="mt-1 text-sm text-zinc-400">You can cancel a booking any time before its event starts.</p>
       </header>
 
       {notice && (
@@ -54,7 +54,7 @@ export function MyBookingsPage() {
         <Spinner label="Loading your bookings…" />
       ) : bookings.length === 0 && !error ? (
         <EmptyState icon="🎟️" title="No bookings yet">
-          <Link to="/" className="font-semibold text-indigo-600 hover:underline">
+          <Link to="/" className="font-semibold text-violet-300 hover:underline">
             Browse events
           </Link>
         </EmptyState>

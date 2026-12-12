@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 
 const STYLES = {
-  error: 'border-rose-200 bg-rose-50 text-rose-800',
-  success: 'border-emerald-200 bg-emerald-50 text-emerald-800',
-  info: 'border-slate-200 bg-white text-slate-600',
+  error: 'border-rose-400/25 bg-rose-500/10 text-rose-200',
+  success: 'border-emerald-400/25 bg-emerald-500/10 text-emerald-200',
+  info: 'border-white/10 bg-white/5 text-zinc-300',
 };
 
 interface AlertProps {
@@ -12,16 +12,21 @@ interface AlertProps {
   onDismiss?: () => void;
 }
 
-/** A coloured message box. Errors are announced to screen readers immediately. */
+/** A soft coloured message box. Errors are announced to screen readers immediately. */
 export function Alert({ kind, children, onDismiss }: AlertProps) {
   return (
     <div
       role={kind === 'error' ? 'alert' : 'status'}
-      className={`flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-sm ${STYLES[kind]}`}
+      className={`animate-rise flex items-start justify-between gap-3 rounded-2xl border px-4 py-3 text-sm backdrop-blur ${STYLES[kind]}`}
     >
       <div>{children}</div>
       {onDismiss && (
-        <button type="button" onClick={onDismiss} className="font-semibold opacity-60 hover:opacity-100" aria-label="Dismiss">
+        <button
+          type="button"
+          onClick={onDismiss}
+          className="font-semibold opacity-60 transition hover:opacity-100"
+          aria-label="Dismiss"
+        >
           ✕
         </button>
       )}

@@ -62,9 +62,9 @@ export function LoginPage() {
           {isSubmitting ? 'Logging in…' : 'Log in'}
         </button>
       </form>
-      <p className="mt-6 text-center text-sm text-slate-600">
+      <p className="mt-6 text-center text-sm text-zinc-300">
         New here?{' '}
-        <Link to="/register" className="font-semibold text-indigo-600 hover:underline">
+        <Link to="/register" className="font-semibold text-violet-300 hover:underline">
           Create an account
         </Link>
       </p>

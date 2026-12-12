@@ -69,12 +69,12 @@ export function AdminEventsPage() {
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Manage events</h1>
-        <p className="mt-1 text-sm text-slate-500">Add new events, update details, add seats or remove events.</p>
+        <h1 className="page-title">Manage events</h1>
+        <p className="mt-1 text-sm text-zinc-400">Add new events, update details, add seats or remove events.</p>
       </header>
 
       <section className="card p-5" aria-labelledby="event-form-title">
-        <h2 id="event-form-title" className="mb-4 text-lg font-bold text-slate-900">
+        <h2 id="event-form-title" className="mb-4 text-lg font-semibold tracking-tight text-white">
           {editing ? `Edit ${editing.code}` : 'Add a new event'}
         </h2>
         {editing ? (
@@ -92,7 +92,7 @@ export function AdminEventsPage() {
       {error && <Alert kind="error">{error}</Alert>}
 
       <section aria-labelledby="all-events-title">
-        <h2 id="all-events-title" className="mb-3 text-lg font-bold text-slate-900">
+        <h2 id="all-events-title" className="mb-3 text-lg font-semibold tracking-tight text-white">
           All events
         </h2>
         {isLoading && events.length === 0 ? (
@@ -102,7 +102,7 @@ export function AdminEventsPage() {
             Add your first event with the form above.
           </EmptyState>
         ) : (
-          <ul className="card divide-y divide-slate-100">
+          <ul className="card divide-y divide-white/5">
             {events.map((event) => (
               <AdminEventRow
                 key={event.id}

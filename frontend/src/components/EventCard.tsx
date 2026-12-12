@@ -2,7 +2,7 @@ import { type FormEvent, type ReactNode, useState } from 'react';
 import type { EventItem } from '../api/types';
 import { bookingBlocker } from '../lib/booking-rules';
 import { formatDateTime, formatPrice } from '../lib/format';
-import { CategoryBadge } from './CategoryBadge';
+import { CATEGORY_STYLES, CategoryBadge } from './CategoryBadge';
 
 interface EventCardProps {
   event: EventItem;
@@ -23,6 +23,7 @@ export function EventCard({ event, now, onBook, footer }: EventCardProps) {
   const isValidCount = ticketsText.trim() !== '' && Number.isInteger(tickets) && tickets >= 1;
   const exceedsSeats = isValidCount && tickets > event.seatsAvailable;
   const canBook = blocker === null && isValidCount && !exceedsSeats && !isBooking;
+  const style = CATEGORY_STYLES[event.category];
   const inputId = `tickets-${event.id}`;
 
   async function handleSubmit(submitEvent: FormEvent) {
@@ -38,16 +39,28 @@ export function EventCard({ event, now, onBook, footer }: EventCardProps) {
   }
 
   return (
-    <article className="card flex flex-col overflow-hidden transition hover:-translate-y-0.5 hover:shadow-md">
-      <div className="flex flex-1 flex-col gap-3 p-5">
-        <div className="flex items-start justify-between gap-3">
+    <article className="card group flex flex-col overflow-hidden transition duration-300 ease-out hover:-translate-y-1.5 hover:border-white/20 hover:shadow-2xl hover:shadow-violet-500/10">
+      {/* Poster: a soft gradient in the category colour, like a gig poster. */}
+      <div className={`relative h-36 overflow-hidden bg-gradient-to-br ${style.poster}`}>
+        <span
+          className="absolute -right-3 -bottom-6 text-8xl opacity-30 transition duration-500 ease-out group-hover:scale-110 group-hover:-rotate-6 group-hover:opacity-50"
+          aria-hidden="true"
+        >
+          {style.icon}
+        </span>
+        <div className="absolute inset-x-4 top-4 flex items-start justify-between gap-3">
           <CategoryBadge category={event.category} />
-          <span className="font-mono text-xs text-slate-400">{event.code}</span>
+          <span className="rounded-full bg-black/30 px-2.5 py-0.5 font-mono text-[11px] tracking-wider text-white/70 backdrop-blur">
+            {event.code}
+          </span>
         </div>
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/40 to-transparent" />
+      </div>
 
-        <h3 className="text-lg leading-snug font-bold text-slate-900">{event.name}</h3>
+      <div className="flex flex-1 flex-col gap-3 p-5">
+        <h3 className="text-lg leading-snug font-semibold tracking-tight text-white">{event.name}</h3>
 
-        <dl className="space-y-1.5 text-sm text-slate-600">
+        <dl className="space-y-1.5 text-sm text-zinc-400">
           <div className="flex gap-2">
             <dt aria-hidden="true">📅</dt>
             <dd>{formatDateTime(event.startsAt)}</dd>
@@ -60,14 +73,14 @@ export function EventCard({ event, now, onBook, footer }: EventCardProps) {
 
         <div className="mt-auto flex items-end justify-between pt-2">
           <div>
-            <p className="text-xl font-bold text-slate-900">{formatPrice(event.ticketPricePaise)}</p>
-            <p className="text-xs text-slate-500">per ticket</p>
+            <p className="text-2xl font-semibold tracking-tight text-white">{formatPrice(event.ticketPricePaise)}</p>
+            <p className="text-xs text-zinc-500">per ticket</p>
           </div>
           <SeatsLeft seats={event.seatsAvailable} />
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="border-t border-slate-100 bg-slate-50/70 p-4" noValidate>
+      <form onSubmit={handleSubmit} className="border-t border-white/5 bg-white/[0.03] p-4" noValidate>
         <div className="flex items-end gap-3">
           <div className="w-24">
             <label htmlFor={inputId} className="label">
@@ -91,12 +104,12 @@ export function EventCard({ event, now, onBook, footer }: EventCardProps) {
           </button>
         </div>
 
-        <p className="mt-2 min-h-5 text-xs text-slate-500" aria-live="polite">
+        <p className="mt-2 min-h-5 text-xs text-zinc-400" aria-live="polite">
           {blocker === null && !isValidCount && (
-            <span className="text-rose-600">Enter a whole number of at least 1.</span>
+            <span className="text-rose-400">Enter a whole number of at least 1.</span>
           )}
           {blocker === null && exceedsSeats && (
-            <span className="text-rose-600">
+            <span className="text-rose-400">
               Only {event.seatsAvailable} {event.seatsAvailable === 1 ? 'seat' : 'seats'} left.
             </span>
           )}
@@ -104,7 +117,7 @@ export function EventCard({ event, now, onBook, footer }: EventCardProps) {
         </p>
       </form>
 
-      {footer && <div className="border-t border-slate-100 p-4">{footer}</div>}
+      {footer && <div className="border-t border-white/5 p-4">{footer}</div>}
     </article>
   );
 }
@@ -117,13 +130,13 @@ function buttonLabel(blocker: ReturnType<typeof bookingBlocker>, isBooking: bool
 
 function SeatsLeft({ seats }: { seats: number }) {
   if (seats === 0) {
-    return <span className="rounded-full bg-rose-100 px-2.5 py-1 text-xs font-semibold text-rose-700">Sold out</span>;
+    return <span className="rounded-full border border-rose-400/25 bg-rose-500/10 px-2.5 py-1 text-xs font-medium text-rose-300">Sold out</span>;
   }
   const isLow = seats <= 10;
   return (
     <span
-      className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
-        isLow ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'
+      className={`rounded-full border px-2.5 py-1 text-xs font-medium ${
+        isLow ? 'border-amber-400/25 bg-amber-500/10 text-amber-200' : 'border-white/10 bg-white/5 text-zinc-300'
       }`}
     >
       {seats} {seats === 1 ? 'seat' : 'seats'} left

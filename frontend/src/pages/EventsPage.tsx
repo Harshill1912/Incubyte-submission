@@ -41,10 +41,10 @@ export function EventsPage() {
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+        <h1 className="page-title">
           {isSearching ? 'Search results' : 'Upcoming events'}
         </h1>
-        <p className="mt-1 text-sm text-slate-500">Find something you love and grab your seats before they are gone.</p>
+        <p className="mt-1 text-sm text-zinc-400">Find something you love and grab your seats before they are gone.</p>
       </header>
 
       <SearchFilters onSearch={setCriteria} />
@@ -64,7 +64,7 @@ export function EventsPage() {
         </EmptyState>
       ) : (
         <>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-zinc-400">
             {events.length} {events.length === 1 ? 'event' : 'events'} found
           </p>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">

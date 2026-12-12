@@ -51,18 +51,18 @@ export function AdminEventRow({ event, hasStarted, onEdit, onDelete, onAddSeats 
       <div className="min-w-0 space-y-1">
         <div className="flex flex-wrap items-center gap-2">
           <CategoryBadge category={event.category} />
-          <span className="font-mono text-xs text-slate-400">{event.code}</span>
+          <span className="font-mono text-xs text-zinc-500">{event.code}</span>
           {hasStarted && (
-            <span className="rounded-full bg-slate-200 px-2 py-0.5 text-xs font-semibold text-slate-600">
+            <span className="rounded-full bg-white/10 px-2 py-0.5 text-xs font-semibold text-zinc-300">
               Started
             </span>
           )}
         </div>
-        <p className="truncate font-semibold text-slate-900">{event.name}</p>
-        <p className="text-sm text-slate-500">
+        <p className="truncate font-semibold text-white">{event.name}</p>
+        <p className="text-sm text-zinc-400">
           {formatDateTime(event.startsAt)} · {event.venue}
         </p>
-        <p className="text-sm text-slate-700">
+        <p className="text-sm text-zinc-200">
           {formatPrice(event.ticketPricePaise)} · <strong>{event.seatsAvailable}</strong> seats available
         </p>
       </div>
