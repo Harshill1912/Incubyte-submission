@@ -24,18 +24,21 @@ export function EventsPage() {
   const now = useNow();
   const isSearching = Object.keys(criteria).length > 0;
 
-  async function handleBook(event: EventItem, tickets: number) {
+  async function handleBook(event: EventItem, tickets: number): Promise<boolean> {
+    let booked = false;
     try {
       const booking = await bookingsApi.book(event.id, tickets);
       setNotice({
         kind: 'success',
         text: `Booked ${tickets} ${tickets === 1 ? 'ticket' : 'tickets'} for ${event.name}. Total paid: ${formatPrice(booking.totalPricePaise)}.`,
       });
+      booked = true;
     } catch (caught) {
       setNotice({ kind: 'error', text: errorMessage(caught) });
     }
     // Refresh either way so the seat counts on screen are the real ones.
     await reload();
+    return booked;
   }
 
   return (
@@ -68,8 +71,12 @@ export function EventsPage() {
             {events.length} {events.length === 1 ? 'event' : 'events'} found
           </p>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            {events.map((event) => (
-              <EventCard key={event.id} event={event} now={now} onBook={handleBook} />
+            {events.map((event, index) => (
+              <div key={event.id} className="animate-rise flex" style={{ animationDelay: `${Math.min(index, 8) * 60}ms` }}>
+                <div className="flex w-full flex-col [&>article]:flex-1">
+                  <EventCard event={event} now={now} onBook={handleBook} />
+                </div>
+              </div>
             ))}
           </div>
         </>

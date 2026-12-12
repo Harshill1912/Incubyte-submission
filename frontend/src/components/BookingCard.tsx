@@ -28,7 +28,7 @@ export function BookingCard({ booking, now, onCancel }: BookingCardProps) {
   }
 
   return (
-    <article className={`card p-5 ${isCancelled ? 'opacity-75' : ''}`}>
+    <article className={`card p-5 transition duration-500 ease-out ${isCancelled ? 'opacity-60 saturate-50' : 'hover:border-white/20'}`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1.5">
           <CategoryBadge category={booking.event.category} />
@@ -43,7 +43,8 @@ export function BookingCard({ booking, now, onCancel }: BookingCardProps) {
           </p>
         </div>
         <span
-          className={`rounded-full px-3 py-1 text-xs font-semibold ${
+          key={booking.status}
+          className={`animate-pop rounded-full px-3 py-1 text-xs font-semibold ${
             isCancelled ? 'border border-white/10 bg-white/5 text-zinc-400' : 'border border-emerald-400/25 bg-emerald-500/10 text-emerald-300'
           }`}
         >

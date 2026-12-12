@@ -60,8 +60,10 @@ export function MyBookingsPage() {
         </EmptyState>
       ) : (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          {bookings.map((booking) => (
-            <BookingCard key={booking.id} booking={booking} now={now} onCancel={handleCancel} />
+          {bookings.map((booking, index) => (
+            <div key={booking.id} className="animate-rise" style={{ animationDelay: `${Math.min(index, 8) * 70}ms` }}>
+              <BookingCard booking={booking} now={now} onCancel={handleCancel} />
+            </div>
           ))}
         </div>
       )}

@@ -1,4 +1,4 @@
-import { type FormEvent, type ReactNode, useState } from 'react';
+import { type FormEvent, type ReactNode, useEffect, useState } from 'react';
 import type { EventItem } from '../api/types';
 import { bookingBlocker } from '../lib/booking-rules';
 import { formatDateTime, formatPrice } from '../lib/format';
@@ -8,7 +8,8 @@ interface EventCardProps {
   event: EventItem;
   /** The current time, passed in so the card can tell whether the event has started. */
   now: Date;
-  onBook: (event: EventItem, tickets: number) => Promise<void> | void;
+  /** Books the tickets. Resolve with true when the booking went through, so the card can celebrate. */
+  onBook: (event: EventItem, tickets: number) => Promise<boolean | void> | boolean | void;
   /** Extra controls shown under the card, e.g. admin actions. */
   footer?: ReactNode;
 }
@@ -17,6 +18,14 @@ interface EventCardProps {
 export function EventCard({ event, now, onBook, footer }: EventCardProps) {
   const [ticketsText, setTicketsText] = useState('1');
   const [isBooking, setIsBooking] = useState(false);
+  const [justBooked, setJustBooked] = useState(false);
+
+  // The "Booked!" confirmation hides itself again after a moment.
+  useEffect(() => {
+    if (!justBooked) return;
+    const timer = setTimeout(() => setJustBooked(false), CONFIRMATION_MS);
+    return () => clearTimeout(timer);
+  }, [justBooked]);
 
   const blocker = bookingBlocker(event, now);
   const tickets = Number(ticketsText);
@@ -31,15 +40,21 @@ export function EventCard({ event, now, onBook, footer }: EventCardProps) {
     if (!canBook) return;
     setIsBooking(true);
     try {
-      await onBook(event, tickets);
+      const booked = await onBook(event, tickets);
       setTicketsText('1');
+      if (booked === true) setJustBooked(true);
     } finally {
       setIsBooking(false);
     }
   }
 
   return (
-    <article className="card group flex flex-col overflow-hidden transition duration-300 ease-out hover:-translate-y-1.5 hover:border-white/20 hover:shadow-2xl hover:shadow-violet-500/10">
+    <article
+      className={`card group relative flex flex-col overflow-hidden transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-violet-500/10 ${
+        justBooked ? 'border-emerald-400/40 shadow-emerald-500/20' : 'hover:border-white/20'
+      }`}
+    >
+      {justBooked && <BookedOverlay />}
       {/* Poster: a soft gradient in the category colour, like a gig poster. */}
       <div className={`relative h-36 overflow-hidden bg-gradient-to-br ${style.poster}`}>
         <span
@@ -100,6 +115,9 @@ export function EventCard({ event, now, onBook, footer }: EventCardProps) {
             />
           </div>
           <button type="submit" className="btn btn-primary flex-1" disabled={!canBook}>
+            {isBooking && (
+              <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#fff]/30 border-t-[#fff]" aria-hidden="true" />
+            )}
             {buttonLabel(blocker, isBooking)}
           </button>
         </div>
@@ -122,6 +140,27 @@ export function EventCard({ event, now, onBook, footer }: EventCardProps) {
   );
 }
 
+const CONFIRMATION_MS = 2600;
+
+/** Covers the card for a moment after a successful booking. */
+function BookedOverlay() {
+  return (
+    <div
+      role="status"
+      className="animate-fade bg-canvas/75 absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 backdrop-blur-md"
+    >
+      <span
+        className="animate-pop flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 text-3xl text-[#fff] shadow-lg shadow-emerald-500/40"
+        aria-hidden="true"
+      >
+        ✓
+      </span>
+      <p className="animate-rise text-lg font-semibold tracking-tight text-white">Booked!</p>
+      <p className="animate-rise text-sm text-zinc-400">Your tickets are in My bookings.</p>
+    </div>
+  );
+}
+
 function buttonLabel(blocker: ReturnType<typeof bookingBlocker>, isBooking: boolean): string {
   if (blocker === 'started') return 'Event started';
   if (blocker === 'sold_out') return 'Sold out';
@@ -135,7 +174,8 @@ function SeatsLeft({ seats }: { seats: number }) {
   const isLow = seats <= 10;
   return (
     <span
-      className={`rounded-full border px-2.5 py-1 text-xs font-medium ${
+      key={seats}
+      className={`animate-pop rounded-full border px-2.5 py-1 text-xs font-medium ${
         isLow ? 'border-amber-400/25 bg-amber-500/10 text-amber-200' : 'border-white/10 bg-white/5 text-zinc-300'
       }`}
     >
