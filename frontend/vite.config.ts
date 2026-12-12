@@ -20,6 +20,8 @@ export default defineConfig(({ mode }) => {
       globals: true,
       setupFiles: './src/test/setup.ts',
       css: false,
+      // Generous limits: full-page tests type into forms, which is slow on a busy machine.
+      testTimeout: 30_000,
       coverage: {
         include: ['src/**/*.{ts,tsx}'],
         exclude: ['src/main.tsx', 'src/test/**', 'src/**/*.test.{ts,tsx}'],
