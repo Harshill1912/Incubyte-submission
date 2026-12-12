@@ -1,0 +1,71 @@
+// Database schema. Money is stored as whole paise (integers) so there is no rounding error.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  user
+  admin
+}
+
+enum EventCategory {
+  concert
+  conference
+  sports
+  theatre
+}
+
+enum BookingStatus {
+  confirmed
+  cancelled
+}
+
+model User {
+  id           String    @id @default(uuid())
+  name         String
+  email        String    @unique
+  passwordHash String    @map("password_hash")
+  role         Role      @default(user)
+  createdAt    DateTime  @default(now()) @map("created_at")
+  bookings     Booking[]
+
+  @@map("users")
+}
+
+model Event {
+  id               String        @id @default(uuid())
+  code             String        @unique
+  name             String
+  venue            String
+  category         EventCategory
+  startsAt         DateTime      @map("starts_at")
+  ticketPricePaise Int           @map("ticket_price_paise")
+  seatsAvailable   Int           @map("seats_available")
+  bookings         Booking[]
+
+  @@index([startsAt])
+  @@map("events")
+}
+
+model Booking {
+  id              String        @id @default(uuid())
+  userId          String        @map("user_id")
+  eventId         String        @map("event_id")
+  tickets         Int
+  totalPricePaise Int           @map("total_price_paise")
+  bookedAt        DateTime      @map("booked_at")
+  status          BookingStatus @default(confirmed)
+  user            User          @relation(fields: [userId], references: [id])
+  // Restrict: an event that has bookings cannot be deleted, so booking history is never lost.
+  event           Event         @relation(fields: [eventId], references: [id], onDelete: Restrict)
+
+  @@index([userId])
+  @@index([eventId])
+  @@map("bookings")
+}

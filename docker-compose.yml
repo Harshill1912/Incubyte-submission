@@ -1,4 +1,4 @@
-# Local PostgreSQL for development (port 5433) and for integration tests (port 5434).
+# Local PostgreSQL for development (port 15432) and for integration tests (port 15433).
 # These credentials are for local containers only - never reuse them anywhere real.
 services:
   db:
@@ -8,7 +8,7 @@ services:
       POSTGRES_PASSWORD: tickets
       POSTGRES_DB: tickets_dev
     ports:
-      - "5433:5432"
+      - "15432:5432"
     volumes:
       - db-data:/var/lib/postgresql/data
     healthcheck:
@@ -24,7 +24,7 @@ services:
       POSTGRES_PASSWORD: tickets
       POSTGRES_DB: tickets_test
     ports:
-      - "5434:5432"
+      - "15433:5432"
     tmpfs:
       - /var/lib/postgresql/data
     healthcheck:
