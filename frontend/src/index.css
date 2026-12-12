@@ -95,16 +95,6 @@
     --color-rose-400: #e11d48;
   }
 
-  html[data-theme='light'] .card {
-    background: rgb(255 255 255 / 0.75);
-    border-color: rgb(24 24 27 / 0.08);
-    box-shadow: 0 20px 40px -24px rgb(76 29 149 / 0.25);
-  }
-
-  html[data-theme='light'] .input {
-    background: rgb(255 255 255 / 0.8);
-  }
-
   body {
     @apply bg-canvas min-h-screen text-zinc-200 antialiased;
     transition: background-color 0.3s ease, color 0.3s ease;
@@ -202,5 +192,16 @@
 
   .text-gradient {
     @apply bg-gradient-to-r from-violet-300 via-fuchsia-300 to-pink-300 bg-clip-text text-transparent;
+  }
+
+  /* Light theme: cards and fields are white glass instead of tinted glass. */
+  html[data-theme='light'] .card {
+    background: rgb(255 255 255 / 0.75);
+    border-color: rgb(24 24 27 / 0.08);
+    box-shadow: 0 20px 40px -24px rgb(76 29 149 / 0.25);
+  }
+
+  html[data-theme='light'] .input {
+    background: rgb(255 255 255 / 0.8);
   }
 }
