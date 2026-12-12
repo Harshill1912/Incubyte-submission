@@ -10,7 +10,9 @@ import { RegisterPage } from './RegisterPage';
 vi.mock('../api/auth');
 
 describe('RegisterPage', () => {
-  beforeEach(() => vi.mocked(authApi.register).mockReset());
+  beforeEach(() => {
+    vi.mocked(authApi.register).mockReset();
+  });
 
   async function fillAndSubmit(user: ReturnType<typeof renderPage>['user'], password = 'password-123') {
     await user.type(screen.getByLabelText('Name'), 'Asha');

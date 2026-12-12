@@ -10,7 +10,9 @@ import { LoginPage } from './LoginPage';
 vi.mock('../api/auth');
 
 describe('LoginPage', () => {
-  beforeEach(() => vi.mocked(authApi.login).mockReset());
+  beforeEach(() => {
+    vi.mocked(authApi.login).mockReset();
+  });
 
   async function fillAndSubmit(user: ReturnType<typeof renderPage>['user']) {
     await user.type(screen.getByLabelText('Email'), 'asha@example.com');
