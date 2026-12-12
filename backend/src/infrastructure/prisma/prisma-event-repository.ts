@@ -71,12 +71,15 @@ export class PrismaEventRepository implements EventReader, EventWriter, SeatInve
   }
 
   async reserveSeats(eventId: string, tickets: number): Promise<Event | null> {
-    const event = await this.db.event.findUnique({ where: { id: eventId } });
-    if (!event || event.seatsAvailable < tickets) return null;
-    return this.db.event.update({
-      where: { id: eventId },
-      data: { seatsAvailable: event.seatsAvailable - tickets },
+    // One atomic UPDATE: "take the seats only if enough are left". PostgreSQL locks the row
+    // while it runs, so two requests can never both take the last seat - the second one
+    // re-checks the condition after the first commits and finds no row to update.
+    const { count } = await this.db.event.updateMany({
+      where: { id: eventId, seatsAvailable: { gte: tickets } },
+      data: { seatsAvailable: { decrement: tickets } },
     });
+    if (count === 0) return null;
+    return this.db.event.findUnique({ where: { id: eventId } });
   }
 
   async releaseSeats(eventId: string, tickets: number): Promise<void> {
