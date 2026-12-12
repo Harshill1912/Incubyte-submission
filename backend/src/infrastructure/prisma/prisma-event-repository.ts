@@ -6,10 +6,11 @@ import {
   EventReader,
   EventWriter,
   NewEvent,
+  SeatInventory,
 } from '../../repositories/event-repository';
 import { isForeignKeyError, isRecordNotFoundError, isUniqueConstraintError, PrismaDb } from './prisma-db';
 
-export class PrismaEventRepository implements EventReader, EventWriter {
+export class PrismaEventRepository implements EventReader, EventWriter, SeatInventory {
   constructor(private readonly db: PrismaDb) {}
 
   findById(id: string): Promise<Event | null> {
@@ -67,6 +68,19 @@ export class PrismaEventRepository implements EventReader, EventWriter {
       if (isRecordNotFoundError(error)) return null;
       throw error;
     }
+  }
+
+  async reserveSeats(eventId: string, tickets: number): Promise<Event | null> {
+    const event = await this.db.event.findUnique({ where: { id: eventId } });
+    if (!event || event.seatsAvailable < tickets) return null;
+    return this.db.event.update({
+      where: { id: eventId },
+      data: { seatsAvailable: event.seatsAvailable - tickets },
+    });
+  }
+
+  async releaseSeats(eventId: string, tickets: number): Promise<void> {
+    await this.db.event.update({ where: { id: eventId }, data: { seatsAvailable: { increment: tickets } } });
   }
 
   /**
