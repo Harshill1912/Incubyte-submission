@@ -38,11 +38,54 @@
 @layer base {
   html {
     color-scheme: dark;
+    --glow-a: rgb(124 58 237 / 0.28);
+    --glow-b: rgb(219 39 119 / 0.16);
     scroll-behavior: smooth;
+  }
+
+  /*
+   * Light theme. Components are written once with the dark palette; here the same colour names are
+   * pointed at their light counterparts ("white" becomes ink, pale tints become deep ones), so
+   * every screen flips without any per-component code.
+   */
+  html[data-theme='light'] {
+    color-scheme: light;
+    --glow-a: rgb(167 139 250 / 0.35);
+    --glow-b: rgb(244 114 182 / 0.25);
+    --color-canvas: #f6f5fb;
+    --color-white: #18181b;
+    --color-zinc-100: #27272a;
+    --color-zinc-200: #3f3f46;
+    --color-zinc-300: #52525b;
+    --color-zinc-400: #71717a;
+    --color-zinc-500: #a1a1aa;
+    --color-violet-200: #6d28d9;
+    --color-violet-300: #7c3aed;
+    --color-fuchsia-200: #a21caf;
+    --color-fuchsia-300: #c026d3;
+    --color-pink-300: #db2777;
+    --color-sky-200: #0369a1;
+    --color-emerald-200: #047857;
+    --color-emerald-300: #059669;
+    --color-amber-200: #b45309;
+    --color-rose-200: #be123c;
+    --color-rose-300: #e11d48;
+    --color-rose-400: #e11d48;
+  }
+
+  html[data-theme='light'] .card {
+    background: rgb(255 255 255 / 0.75);
+    border-color: rgb(24 24 27 / 0.08);
+    box-shadow: 0 20px 40px -24px rgb(76 29 149 / 0.25);
+  }
+
+  html[data-theme='light'] .input {
+    background: rgb(255 255 255 / 0.8);
   }
 
   body {
     @apply bg-canvas min-h-screen text-zinc-200 antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   /* The two soft colour glows that sit behind every page. */
@@ -62,7 +105,7 @@
     left: -8rem;
     width: 34rem;
     height: 34rem;
-    background: rgb(124 58 237 / 0.28);
+    background: var(--glow-a);
   }
 
   body::after {
@@ -70,7 +113,7 @@
     bottom: -14rem;
     width: 38rem;
     height: 38rem;
-    background: rgb(219 39 119 / 0.16);
+    background: var(--glow-b);
     animation-delay: -7s;
   }
 
@@ -98,7 +141,7 @@
   }
 
   .btn-primary {
-    @apply bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white shadow-lg shadow-violet-500/25
+    @apply bg-gradient-to-r from-violet-500 to-fuchsia-500 text-[#fff] shadow-lg shadow-violet-500/25
       hover:shadow-violet-500/40 hover:brightness-110 disabled:shadow-none disabled:hover:brightness-100;
   }
 
@@ -120,7 +163,7 @@
 
   /* Native dropdown lists need solid colours to stay readable. */
   .input option {
-    @apply bg-zinc-900 text-zinc-100;
+    @apply bg-canvas text-zinc-100;
   }
 
   .label {

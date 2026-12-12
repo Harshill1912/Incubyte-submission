@@ -1,9 +1,11 @@
 import type { ReactNode } from 'react';
+import { ThemeToggle } from './ThemeToggle';
 
 /** The centred glass card used by the login and register screens. */
 export function AuthLayout({ title, subtitle, children }: { title: string; subtitle: string; children: ReactNode }) {
   return (
-    <main className="flex min-h-screen items-center justify-center px-4 py-10">
+    <main className="relative flex min-h-screen items-center justify-center px-4 py-10">
+      <ThemeToggle className="absolute top-4 right-4" />
       <div className="w-full max-w-md">
         <div className="animate-rise mb-8 text-center">
           <p className="text-3xl font-semibold tracking-tight text-white">

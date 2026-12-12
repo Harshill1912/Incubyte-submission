@@ -50,11 +50,11 @@ export function EventCard({ event, now, onBook, footer }: EventCardProps) {
         </span>
         <div className="absolute inset-x-4 top-4 flex items-start justify-between gap-3">
           <CategoryBadge category={event.category} />
-          <span className="rounded-full bg-black/30 px-2.5 py-0.5 font-mono text-[11px] tracking-wider text-white/70 backdrop-blur">
+          <span className="rounded-full border border-white/10 bg-canvas/40 px-2.5 py-0.5 font-mono text-[11px] tracking-wider text-zinc-300 backdrop-blur">
             {event.code}
           </span>
         </div>
-        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/40 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-canvas/50 to-transparent" />
       </div>
 
       <div className="flex flex-1 flex-col gap-3 p-5">

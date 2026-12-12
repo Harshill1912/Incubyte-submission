@@ -1,5 +1,6 @@
 import { Link, NavLink } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
+import { ThemeToggle } from './ThemeToggle';
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   `rounded-full px-4 py-2 text-sm font-medium transition duration-200 ${
@@ -13,7 +14,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-20 px-3 pt-3 sm:px-4 sm:pt-4">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-3xl border border-white/10 bg-zinc-950/60 px-4 py-2.5 shadow-2xl shadow-black/40 backdrop-blur-2xl sm:rounded-full sm:px-5">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-3xl border border-white/10 bg-canvas/60 px-4 py-2.5 shadow-2xl shadow-black/40 backdrop-blur-2xl sm:rounded-full sm:px-5">
         <Link to="/" className="text-lg font-semibold tracking-tight text-white" aria-label="TicketNest home">
           <span aria-hidden="true">🎟️ </span>
           Ticket<span className="text-gradient">Nest</span>
@@ -43,6 +44,7 @@ export function Navbar() {
               </span>
             )}
           </p>
+          <ThemeToggle />
           <button
             type="button"
             onClick={logout}
